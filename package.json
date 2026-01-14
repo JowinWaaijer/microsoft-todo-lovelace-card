@@ -1,0 +1,31 @@
+{
+  "name": "microsoft-todo-lovelace-card",
+  "version": "1.0.0",
+  "description": "Lovelace cards for Microsoft To Do integration in Home Assistant",
+  "main": "dist/microsoft-todo-cards.js",
+  "type": "module",
+  "scripts": {
+    "dev": "rollup -c rollup.config.mjs --watch",
+    "build": "NODE_ENV=production rollup -c rollup.config.mjs",
+    "deploy": "npm run build && cat dist/microsoft-todo-cards.js | ssh jowin@192.168.1.49 'sudo tee /config/www/microsoft-todo-cards.js > /dev/null'"
+  },
+  "dependencies": {
+    "lit": "^3.3.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-replace": "^6.0.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "esbuild": "^0.24.0",
+    "rollup": "^4.28.0",
+    "rollup-plugin-esbuild": "^6.1.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "home-assistant",
+    "lovelace",
+    "microsoft-todo",
+    "custom-card"
+  ],
+  "license": "MIT"
+}
